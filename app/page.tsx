@@ -358,9 +358,7 @@ export default function HomePage() {
                 <p
                   className="text-2xl font-bold text-violet-400 tracking-tight"
                   data-atomic-id="a4nv0j1"
-                  data-atomic-instance={__atomicIdx}>
-                  {stat.value}
-                </p>
+                  data-atomic-instance={__atomicIdx}>{__atomicIdx === 0 ? "1+" : stat.value}</p>
                 <p
                   className="text-xs text-slate-500 font-medium"
                   data-atomic-id="a4nv27j"

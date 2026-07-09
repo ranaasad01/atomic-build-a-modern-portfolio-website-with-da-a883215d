@@ -1,1 +1,50 @@
-{}
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "skills": "Habilidades",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "downloadResume": "Descargar CV"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "name": "Ajwa Asif",
+    "title": "Analista de Negocios y Gestor de Proyectos",
+    "tagline": "Conectando estrategia y ejecución en IA, Datos y Mercados de Capitales.",
+    "cta": "Ver Mi Trabajo",
+    "ctaSecondary": "Descargar CV"
+  },
+  "about": {
+    "sectionLabel": "Acerca de Mí",
+    "heading": "Transformando complejidad en claridad",
+    "bio": "Analista Técnico de Negocios y Gestor de Proyectos que conecta clientes y equipos de ingeniería en IA, Marketplace de Datos y Mercados de Capitales.",
+    "markets": "Mercados Globales"
+  },
+  "skills": {
+    "sectionLabel": "Experiencia",
+    "heading": "Habilidades y Capacidades"
+  },
+  "experience": {
+    "sectionLabel": "Experiencia",
+    "heading": "Historial Laboral"
+  },
+  "projects": {
+    "sectionLabel": "Proyectos",
+    "heading": "Trabajos Seleccionados"
+  },
+  "contact": {
+    "sectionLabel": "Contacto",
+    "heading": "Trabajemos juntos",
+    "subheading": "Abierto a nuevas oportunidades en Análisis de Negocios, Gestión de Proyectos y roles de Producto.",
+    "emailCta": "Enviar un Correo",
+    "linkedinCta": "Conectar en LinkedIn"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "backToTop": "Volver al inicio",
+    "navigation": "Navegación",
+    "domains": "Dominios"
+  }
+}

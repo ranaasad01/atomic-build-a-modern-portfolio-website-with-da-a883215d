@@ -1,1 +1,50 @@
-{}
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "downloadResume": "Download Resume"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Ajwa Asif",
+    "title": "Business Analyst & Project Manager",
+    "tagline": "Bridging strategy and execution across AI, Data, and Capital Markets.",
+    "cta": "View My Work",
+    "ctaSecondary": "Download Resume"
+  },
+  "about": {
+    "sectionLabel": "About Me",
+    "heading": "Turning complexity into clarity",
+    "bio": "Technical Business Analyst and Project Manager bridging clients and engineering teams across AI, Data Marketplace, and Capital Markets domains.",
+    "markets": "Global Markets"
+  },
+  "skills": {
+    "sectionLabel": "Expertise",
+    "heading": "Skills & Capabilities"
+  },
+  "experience": {
+    "sectionLabel": "Experience",
+    "heading": "Work History"
+  },
+  "projects": {
+    "sectionLabel": "Projects",
+    "heading": "Selected Work"
+  },
+  "contact": {
+    "sectionLabel": "Contact",
+    "heading": "Let's work together",
+    "subheading": "Open to new opportunities in Business Analysis, Project Management, and Product roles.",
+    "emailCta": "Send an Email",
+    "linkedinCta": "Connect on LinkedIn"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top",
+    "navigation": "Navigation",
+    "domains": "Domains"
+  }
+}

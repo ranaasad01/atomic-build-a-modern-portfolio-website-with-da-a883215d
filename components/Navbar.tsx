@@ -20,25 +20,23 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleAnchorClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (pathname === "/" && href.startsWith("#")) {
-      e.preventDefault();
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      setMobileOpen(false);
-    } else {
-      setMobileOpen(false);
-    }
-  };
-
   const getLinkHref = (href: string) => {
     if (href.startsWith("#")) {
       return pathname === "/" ? href : `/${href}`;
     }
     return href;
+  };
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (href.startsWith("#") && pathname === "/") {
+      e.preventDefault();
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+    setMobileOpen(false);
   };
 
   return (
@@ -69,7 +67,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={getLinkHref(link.href)}
-                onClick={(e) => handleAnchorClick(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="px-4 py-2 text-sm text-slate-400 hover:text-slate-100 rounded-lg hover:bg-white/5 transition-all duration-200 font-medium"
               >
                 {link.label}
@@ -82,14 +80,14 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href={getLinkHref(primaryCTA.href)}
-            onClick={(e) => handleAnchorClick(e, primaryCTA.href)}
-            className="px-4 py-2 text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white rounded-lg transition-all duration-200 shadow-[0_0_16px_rgba(124,58,237,0.3)] hover:shadow-[0_0_24px_rgba(124,58,237,0.5)]"
+            onClick={(e) => handleNavClick(e, primaryCTA.href)}
+            className="px-4 py-2 text-sm font-semibold rounded-lg bg-violet-600 hover:bg-violet-500 text-white transition-all duration-200 shadow-lg shadow-violet-900/30"
           >
             {primaryCTA.label}
           </Link>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen((v) => !v)}
           className="md:hidden p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 transition-all duration-200"
@@ -106,15 +104,15 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="md:hidden overflow-hidden bg-[#0f0f13]/95 backdrop-blur-xl border-b border-white/5"
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="md:hidden bg-[#0f0f13]/95 backdrop-blur-xl border-b border-white/5"
           >
-            <ul className="px-6 py-4 flex flex-col gap-1">
+            <ul className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={getLinkHref(link.href)}
-                    onClick={(e) => handleAnchorClick(e, link.href)}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className="block px-4 py-3 text-sm text-slate-400 hover:text-slate-100 rounded-lg hover:bg-white/5 transition-all duration-200 font-medium"
                   >
                     {link.label}
@@ -124,8 +122,8 @@ export default function Navbar() {
               <li className="pt-2">
                 <Link
                   href={getLinkHref(primaryCTA.href)}
-                  onClick={(e) => handleAnchorClick(e, primaryCTA.href)}
-                  className="block px-4 py-3 text-sm font-semibold bg-violet-600 hover:bg-violet-500 text-white rounded-lg transition-all duration-200 text-center"
+                  onClick={(e) => handleNavClick(e, primaryCTA.href)}
+                  className="block px-4 py-3 text-sm font-semibold rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-center transition-all duration-200"
                 >
                   {primaryCTA.label}
                 </Link>

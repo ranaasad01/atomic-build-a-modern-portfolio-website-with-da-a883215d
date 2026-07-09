@@ -12,22 +12,22 @@ export default function Footer() {
   const t = useTranslations();
   const pathname = usePathname();
 
-  const handleAnchorClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (pathname === "/" && href.startsWith("#")) {
-      e.preventDefault();
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   const getLinkHref = (href: string) => {
     if (href.startsWith("#")) {
       return pathname === "/" ? href : `/${href}`;
     }
     return href;
+  };
+
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (href.startsWith("#") && pathname === "/") {
+      e.preventDefault();
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   const scrollToTop = () => {
@@ -80,7 +80,7 @@ export default function Footer() {
           {/* Nav links */}
           <motion.div variants={fadeInUp} className="space-y-4">
             <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
-              Navigation
+              {t("footer.navigation")}
             </h3>
             <ul className="space-y-2">
               {navLinks.map((link) => (
@@ -100,16 +100,14 @@ export default function Footer() {
           {/* Domains */}
           <motion.div variants={fadeInUp} className="space-y-4">
             <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-widest">
-              Domains
+              {t("footer.domains")}
             </h3>
             <ul className="space-y-2">
-              {["AI & Machine Learning", "Data Marketplace", "Capital Markets", "Product Management", "Agile Delivery"].map(
-                (domain) => (
-                  <li key={domain}>
-                    <span className="text-sm text-slate-400">{domain}</span>
-                  </li>
-                )
-              )}
+              {["AI & Machine Learning", "Data Marketplace", "Capital Markets", "Product Management", "Agile Delivery"].map((domain) => (
+                <li key={domain} className="text-sm text-slate-400">
+                  {domain}
+                </li>
+              ))}
             </ul>
           </motion.div>
         </motion.div>
@@ -123,16 +121,14 @@ export default function Footer() {
           className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="text-xs text-slate-600">
-            &copy; {new Date().getFullYear()} {brand.name}. All rights reserved.
+            &copy; 2025 {brand.name}. {t("footer.rights")}
           </p>
           <button
             onClick={scrollToTop}
             className="flex items-center gap-2 text-xs text-slate-500 hover:text-violet-400 transition-colors duration-200 group"
           >
-            Back to top
-            <span className="p-1 rounded bg-white/5 group-hover:bg-violet-600/20 transition-colors duration-200">
-              <ArrowUp size={12} />
-            </span>
+            {t("footer.backToTop")}
+            <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform duration-200" />
           </button>
         </motion.div>
       </div>
